@@ -10,7 +10,7 @@ Clone and bootstrap the Python environment.
 git clone https://github.com/scherenhaenden/MagnetarPrometheus.git
 cd MagnetarPrometheus
 
-# 2. Run the automated bootstrap (Issue #5)
+# 2. Run the automated bootstrap
 bash scripts/bootstrap_python.sh
 ```
 
@@ -30,9 +30,9 @@ bash scripts/run_tests.sh
 ```
 
 ## 📌 What''s Next?
-1. **Create your first Module**: See the [[Module Architecture]] discussion (#60).
+1. **Explore Modules**: Check out the existing modules in `backend/src/magnetar_prometheus/modules/`.
 2. **Design a Workflow**: Read the [[Workflows]] guide.
-3. **Join the Conversation**: Participate in [[GitHub Discussions]].
+3. **Join the Conversation**: Participate in [GitHub Discussions](https://github.com/scherenhaenden/MagnetarPrometheus/discussions).
 
 ---
 > **Pro Tip**: Use the `--trace` flag in the CLI (Planned) to see a step-by-step visual of the engine loop!

@@ -12,7 +12,7 @@ MagnetarPrometheus is a high-performance, file-first, and language-agnostic work
 | :--- | :--- | :--- |
 | **Get running in < 2 mins.** | **Deep technical blueprint.** | **Rules & Documentation.** |
 
-| ⚙️ [[Workflows]] | 🗺️ [[Roadmap]] | 📦 [[GitHub Project #9|https://github.com/users/scherenhaenden/projects/9]] |
+| ⚙️ [[Workflows]] | 🗺️ [[Roadmap]] | 📦 [GitHub Project #9](https://github.com/users/scherenhaenden/projects/9) |
 | :--- | :--- | :--- |
 | **Design your first DAG.** | **Milestones & Goals.** | **Live Task Tracking.** |
 
@@ -26,11 +26,11 @@ MagnetarPrometheus is a high-performance, file-first, and language-agnostic work
 ### 📊 System Pulse (Logic Flow)
 ```mermaid
 graph LR
-  A[YAML Flow] --> B(Workflow Loader)
-  B --> C{Engine Loop}
-  C --> D[Executor Router]
-  D --> E[Python/TS/HTTP]
-  E --> F[RunContext Update]
+  A["YAML Flow"] --> B("Workflow Loader")
+  B --> C{"Engine Loop"}
+  C --> D("Executor Router")
+  D --> E("Python/TS/HTTP")
+  E --> F("RunContext Update")
   F --> C
 ```
 

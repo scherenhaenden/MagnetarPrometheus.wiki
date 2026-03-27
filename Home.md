@@ -1,13 +1,38 @@
-# Welcome to the MagnetarPrometheus Wiki
+# 🕷️ Welcome to MagnetarPrometheus
 
-MagnetarPrometheus is a modular, extensible, and language-neutral workflow orchestration system.
+> **"The Modular Pulse of Autonomous Orchestration."**
 
-## 🧭 Navigation
-- [[Quick Start]] - Get up and running in 5 minutes.
-- [[Architecture]] - Deep dive into the system design.
-- [[Governance]] - How we work and manage the project.
-- [[Workflows]] - How to design and execute workflows.
-- [[Roadmap]] - Current status and future plans.
+MagnetarPrometheus is a high-performance, file-first, and language-agnostic workflow orchestration system. Built on the **Magnetar Canonical Model**, it decouples the *intent* of a process from its *technical execution*.
 
 ---
-*Follow the project development on [[GitHub Project #9|https://github.com/users/scherenhaenden/projects/9]]*
+
+### 🚀 Quick Navigation
+
+| 🏁 [[Quick Start]] | 🏛️ [[Architecture]] | ⚖️ [[Governance]] |
+| :--- | :--- | :--- |
+| **Get running in < 2 mins.** | **Deep technical blueprint.** | **Rules & Documentation.** |
+
+| ⚙️ [[Workflows]] | 🗺️ [[Roadmap]] | 📦 [[GitHub Project #9|https://github.com/users/scherenhaenden/projects/9]] |
+| :--- | :--- | :--- |
+| **Design your first DAG.** | **Milestones & Goals.** | **Live Task Tracking.** |
+
+---
+
+### 🏗️ The Three Pillars
+1. **File-First Logic**: No heavy databases. Everything (Flows, Logs, State) is stored in clean, auditable JSON/YAML.
+2. **Contract-Driven**: Executors are isolated via JSON contracts. Write in Python today, migrate to Rust tomorrow.
+3. **AI-Ready Core**: Native support for LLM classification, extraction, and human-in-the-loop branching.
+
+### 📊 System Pulse (Logic Flow)
+```mermaid
+graph LR
+  A[YAML Flow] --> B(Workflow Loader)
+  B --> C{Engine Loop}
+  C --> D[Executor Router]
+  D --> E[Python/TS/HTTP]
+  E --> F[RunContext Update]
+  F --> C
+```
+
+---
+*Built with ❤️ by Edward / scherenhaenden*

@@ -1,22 +1,38 @@
-# Quick Start Guide
+# ⚡ Quick Start Guide
 
-## Prerequisites
-- Python 3.9+
-- Git
+Welcome to MagnetarPrometheus! Let''s get you running in under 2 minutes.
 
-## Installation
+## 🛠️ Step 1: Environment Setup
+Clone and bootstrap the Python environment.
+
 ```bash
+# 1. Clone the repository
 git clone https://github.com/scherenhaenden/MagnetarPrometheus.git
 cd MagnetarPrometheus
+
+# 2. Run the automated bootstrap (Issue #5)
 bash scripts/bootstrap_python.sh
 ```
 
-## Running the Example
+## 🏃 Step 2: Run the Example Workflow
+Prometheus comes with a pre-configured `email_triage` demo.
+
 ```bash
 bash scripts/run_backend.sh
 ```
+*This will execute a YAML workflow that mocks email extraction and AI classification.*
 
-## Running Tests
+## 🧪 Step 3: Verify with Tests
+Ensure your environment is stable and meets the 100% coverage requirement.
+
 ```bash
 bash scripts/run_tests.sh
 ```
+
+## 📌 What''s Next?
+1. **Create your first Module**: See the [[Module Architecture]] discussion (#60).
+2. **Design a Workflow**: Read the [[Workflows]] guide.
+3. **Join the Conversation**: Participate in [[GitHub Discussions]].
+
+---
+> **Pro Tip**: Use the `--trace` flag in the CLI (Planned) to see a step-by-step visual of the engine loop!

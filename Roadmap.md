@@ -1,15 +1,27 @@
-# Project Roadmap
+# 🗺️ Project Roadmap
 
-## Phase 1: Foundation (ms-01) - COMPLETE
-- [x] Canonical governance documents.
-- [x] Modular repository layout.
+Current Status: **Milestone 2 (Core Runtime PoC)** 🟢
 
-## Phase 2: Core Runtime PoC (ms-02) - ACTIVE
-- [x] Workflow loader and serial engine loop.
-- [x] Python CLI and bootstrap logic.
-- [x] 100% Test coverage.
+## 🎯 Current Milestone: Core Runtime PoC (ms-02)
+> **Goal**: A robust, testable, and local serial engine.
 
-## Phase 3: Visual Model (ms-03) - PLANNED
-- [ ] UI graph model specification.
-- [ ] Visual editor scaffolding.
-- [ ] Drag-and-drop node logic.
+| Task | Priority | Status |
+| :--- | :--- | :--- |
+| **Python CLI Entrypoint** | High | [##########] 100% |
+| **Workflow Engine Loop** | High | [##########] 100% |
+| **100% Coverage Enforcement** | Critical | [##########] 100% |
+| **Bootstrap & Dependency Hardening** | Med | [####......] 40% |
+
+## 🔮 Future Milestones
+
+### Milestone 3: Visual Model Baseline (ms-03)
+- [ ] **UI Graph Schema**: Shared contract for visual editing.
+- [ ] **Editor Scaffolding**: Angular + PixiJS canvas integration.
+- [ ] **Drag-and-Drop Logic**: Bi-directional YAML/Graph conversion.
+
+### Milestone 4: Resilient Runtime (ms-04)
+- [ ] **Persistence Adapters**: SQLite & PostgreSQL support.
+- [ ] **Trigger Engine**: Webhooks, Cron, and IMAP listeners.
+
+---
+*Follow live updates in [[PLAN.md]]*

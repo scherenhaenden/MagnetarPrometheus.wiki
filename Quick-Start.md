@@ -1,38 +1,44 @@
-# ⚡ Quick Start Guide
+# Quick Start
 
-Welcome to MagnetarPrometheus! Let''s get you running in under 2 minutes.
+This guide reflects the **current implemented slice**, which is the backend
+workflow runtime and CLI path.
 
-## 🛠️ Step 1: Environment Setup
-Clone and bootstrap the Python environment.
+## 1. Clone The Repository
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/scherenhaenden/MagnetarPrometheus.git
 cd MagnetarPrometheus
-
-# 2. Run the automated bootstrap
-bash scripts/bootstrap_python.sh
 ```
 
-## 🏃 Step 2: Run the Example Workflow
-Prometheus comes with a pre-configured `email_triage` demo.
+## 2. Run The Current Product Slice
 
 ```bash
-bash scripts/run_backend.sh
+bash run_app.sh
 ```
-*This will execute a YAML workflow that mocks email extraction and AI classification.*
 
-## 🧪 Step 3: Verify with Tests
-Ensure your environment is stable and meets the 100% coverage requirement.
+This is the simplest supported entrypoint today. It bootstraps the Python
+environment if needed, runs the bundled example workflow, and prints the final
+run state as JSON.
+
+## 3. Run A Specific Workflow File
+
+```bash
+bash run_app.sh --workflow backend/src/magnetar_prometheus/modules/email_module/email_triage.yaml
+```
+
+## 4. Validate The Repository
 
 ```bash
 bash scripts/run_tests.sh
 ```
 
-## 📌 What''s Next?
-1. **Explore Modules**: Check out the existing modules in `backend/src/magnetar_prometheus/modules/`.
-2. **Design a Workflow**: Read the [[Workflows]] guide.
-3. **Join the Conversation**: Participate in [GitHub Discussions](https://github.com/scherenhaenden/MagnetarPrometheus/discussions).
+The standard validation path currently enforces:
 
----
-> **Pro Tip**: Use the `--trace` flag in the CLI (Planned) to see a step-by-step visual of the engine loop!
+- backend and SDK tests
+- 100 percent coverage for the implemented scope
+- explicit reporting of unimplemented placeholder tiers
+
+## Important Limitation
+
+There is no browser UI or desktop app to launch yet. The current user-facing
+surface is still the CLI.

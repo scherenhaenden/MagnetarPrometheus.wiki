@@ -1,30 +1,47 @@
-# ⚖️ Governance & Compliance
+# Governance
 
-MagnetarPrometheus is a **Canonically Governed Project**. Every decision, task, and blocker is recorded and auditable.
+MagnetarPrometheus is governed through repo-root project documents rather than a
+separate project-management platform hidden from the codebase.
 
-## 📝 Required Files (The Golden Set)
-| File | Purpose |
-| :--- | :--- |
-| **BITACORA.md** | Reverse-chronological log of all major decisions. |
-| **PLAN.md** | Source of truth for milestones and tasks. |
-| **STATUS.md** | Daily health and risk reports. |
-| **RULES.md** | Mandatory naming and process rules. |
+## Core Governance Files
 
-## 🚦 Task Lifecycle
-Transitions must follow this path:
-`planned` ➔ `ready` ➔ `in_progress` ➔ `in_review` ➔ `done`
+- `PLAN.md`
+- `STATUS.md`
+- `BITACORA.md`
+- `RULES.md`
+- `TESTING.md`
+- `BRANCHING_MODEL.md`
+- `WIP_GUIDELINES.md`
+- `CONTRIBUTING.md`
 
-> **Note**: A task is only `done` when 100% test coverage is verified.
+## Core Rules
 
-## 🌳 Branching Strategy
-- **Master**: Production-ready code only.
-- **Develop**: Aggregation branch (optional).
-- **Feature/Fix**: `feature/harden-engine`, `fix/null-pointer`.
+- tasks move through explicit states
+- meaningful changes are logged in `BITACORA.md`
+- work should be user-incremental when possible
+- parallel work should use disjoint write ownership
+- documentation must state clearly whether a change is user-visible or internal-only
 
-## 🔢 Versioning Standard
-We use the **Canonical Timestamp Format**:
-`yyyy.MM.dd HH:mm:sss` (e.g., `2026.03.27 10:55:042`)
-*Separated from PEP-440 semantic versions used for internal Python packaging (Issue #43).*
+## Task Lifecycle
 
----
-*For more details on review hygiene, see [[Issue #42-#50|https://github.com/scherenhaenden/MagnetarPrometheus/issues?q=is%3Aissue+is%3Aopen+label%3Astatus%3Afollow-up]]*
+```text
+planned -> ready -> in_progress -> in_review -> done
+```
+
+`done` means the scoped slice is complete. It does not automatically mean the
+whole product vision is complete.
+
+## Versioning
+
+Canonical release/runtime stamps use:
+
+`yyyy.MM.dd HH:mm:ss.SSS`
+
+This is separate from the PEP-440 semantic versions used in Python package
+metadata.
+
+## Current Governance Gap
+
+The repository still needs a fuller retention/archive flow for older Bitacora
+history so the root logbook stays current and scannable while longer-lived
+history moves into GitHub Discussions and the wiki.

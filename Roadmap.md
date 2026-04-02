@@ -1,27 +1,47 @@
-# 🗺️ Project Roadmap
+# Roadmap
 
-Current Status: **Milestone 2 (Core Runtime PoC)** 🟢
+The current completed baseline is the foundation/runtime/schema slice.
 
-## 🎯 Current Milestone: Core Runtime PoC (ms-02)
-> **Goal**: A robust, testable, and local serial engine.
+## Completed Baseline
 
-| Task | Priority | Status |
-| :--- | :--- | :--- |
-| **Python CLI Entrypoint** | High | [##########] 100% |
-| **Workflow Engine Loop** | High | [##########] 100% |
-| **100% Coverage Enforcement** | Critical | [##########] 100% |
-| **Bootstrap & Dependency Hardening** | Med | [####......] 40% |
+- `ms-01` Foundation Setup
+- `ms-02` Core Runtime PoC
+- `ms-03` Visual Model Baseline
 
-## 🔮 Future Milestones
+Important clarification:
 
-### Milestone 3: Visual Model Baseline (ms-03)
-- [ ] **UI Graph Schema**: Shared contract for visual editing.
-- [ ] **Editor Scaffolding**: Angular + PixiJS canvas integration.
-- [ ] **Drag-and-Drop Logic**: Bi-directional YAML/Graph conversion.
+`ms-03` being complete means the **shared graph/schema boundary** exists. It
+does **not** mean a workflow editor UI already exists.
 
-### Milestone 4: Resilient Runtime (ms-04)
-- [ ] **Persistence Adapters**: SQLite & PostgreSQL support.
-- [ ] **Trigger Engine**: Webhooks, Cron, and IMAP listeners.
+## Planned Next Milestones
 
----
-*Follow live updates in [[PLAN.md]]*
+### `ms-04` Service API & Persistence
+
+Goal:
+
+- introduce a long-running backend service
+- accept job submissions via HTTP
+- record persistent run history
+
+### `ms-05` Minimal Web UI
+
+Goal:
+
+- create the first user-facing application surface
+- display run history and workflow details
+- move beyond terminal-only interaction
+
+## Current Planning Tasks
+
+- `task-112` Define Bitacora retention and archival flow
+- `task-113` Implement HTTP API and local persistence for job submission
+- `task-114` Develop a minimal web UI for observing workflows
+
+## Delivery Reality
+
+The repo is not waiting on another round of pure backend abstraction before user
+surfaces begin. The explicit next push is toward things a user can see:
+
+- persistent entrypoint
+- inspectable runs
+- browser-visible interface

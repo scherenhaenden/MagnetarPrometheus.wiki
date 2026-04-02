@@ -1,36 +1,49 @@
-# ⚙️ Workflow Engineering
+# Workflows
 
-Workflows are Directed Acyclic Graphs (DAGs) that define the "Intent" of your automation.
+MagnetarPrometheus workflows are currently authored as YAML and executed by the
+Python backend runtime.
 
-## 🧪 Anatomy of a Step
-A step is a discrete unit of work.
+## What A Workflow Contains
+
+- workflow metadata
+- a start step
+- step definitions
+- routing information
+- optional conditional next-step logic
+
+## Current Execution Model
+
+Today the runtime:
+
+1. loads a workflow from YAML
+2. validates it through the backend/shared contract layer
+3. executes steps serially
+4. accumulates context/history
+5. returns final structured state
+
+## Important Current Limitation
+
+Workflows are still authored manually as files. There is no visual builder yet.
+
+## Example Shape
 
 ```yaml
 steps:
-  ai_decision:
-    type: ai.classify          # The technical "what"
-    executor: python           # The runtime "how"
-    config:                    # Static settings
-      model: gpt-4
-      prompt_template: ./prompts/classify.txt
-    next:                      # The logical "where"
+  classify:
+    type: ai.classify
+    executor: python
+    next:
       mode: conditional
       conditions:
-        - when: "$.data.score > 0.8"
-          go_to: auto_approve
-        - when: "default"
-          go_to: manual_review
+        - when: "context['ai'].get('decision') == 'branch_a'"
+          go_to: step_a
+        - when: "context['ai'].get('decision') == 'branch_b'"
+          go_to: step_b
 ```
 
-## 🔄 The Lifecycle of a Run
-1. **Bootstrap**: System detects dependencies (Issue #5).
-2. **Load**: `WorkflowLoader` parses the YAML and validates schemas.
-3. **Execute**: `Engine` traverses steps.
-4. **Persist**: `ContextManager` saves state (Memory/JSON/SQLite).
+## Planned Next Workflow Surfaces
 
-## 💡 Best Practices
-- **Atomic Steps**: One step, one responsibility.
-- **Explicit Mapping**: Use JSON-Path (`$.step_id.output.key`) to pipe data.
-- **Idempotency**: Ensure steps can be safely retried.
-
-Ref: [[Architecture]], [[Quick Start]]
+- job submission through a service API
+- persistent run history
+- browser-visible run inspection
+- future visual authoring surface

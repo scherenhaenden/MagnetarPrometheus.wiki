@@ -1,38 +1,63 @@
-# 🕷️ Welcome to MagnetarPrometheus
+# MagnetarPrometheus Wiki
 
-> **"The Modular Pulse of Autonomous Orchestration."**
+MagnetarPrometheus is a workflow orchestration project that currently ships a
+working **backend proof of concept**, not a finished end-user application.
 
-MagnetarPrometheus is a high-performance, file-first, and language-agnostic workflow orchestration system. Built on the **Magnetar Canonical Model**, it decouples the *intent* of a process from its *technical execution*.
+What is real today:
 
----
+- a Python workflow engine
+- a CLI execution path
+- bootstrap and dependency-preparation flow
+- shared schemas and SDK models
+- CI/test automation with strict coverage enforcement
 
-### 🚀 Quick Navigation
+What is not real yet:
 
-| 🏁 [[Quick Start]] | 🏛️ [[Architecture]] | ⚖️ [[Governance]] |
-| :--- | :--- | :--- |
-| **Get running in < 2 mins.** | **Deep technical blueprint.** | **Rules & Documentation.** |
+- a long-running service runtime
+- a job-submission HTTP API
+- persistent run history
+- a working web UI
+- a desktop application shell
 
-| ⚙️ [[Workflows]] | 🗺️ [[Roadmap]] | 📦 [GitHub Project #9](https://github.com/users/scherenhaenden/projects/9) |
-| :--- | :--- | :--- |
-| **Design your first DAG.** | **Milestones & Goals.** | **Live Task Tracking.** |
+The project is therefore best understood as:
 
----
+- runtime core: implemented
+- shared contract layer: implemented
+- user-facing application surface: planned, not yet delivered
 
-### 🏗️ The Three Pillars
-1. **File-First Logic**: No heavy databases. Everything (Flows, Logs, State) is stored in clean, auditable JSON/YAML.
-2. **Contract-Driven**: Executors are isolated via JSON contracts. Write in Python today, migrate to Rust tomorrow.
-3. **AI-Ready Core**: Native support for LLM classification, extraction, and human-in-the-loop branching.
+## Start Here
 
-### 📊 System Pulse (Logic Flow)
-```mermaid
-graph LR
-  A["YAML Flow"] --> B("Workflow Loader")
-  B --> C{"Engine Loop"}
-  C --> D("Executor Router")
-  D --> E("Python/TS/HTTP")
-  E --> F("RunContext Update")
-  F --> C
+- [[Quick Start]]
+- [[Architecture]]
+- [[Roadmap]]
+- [[Governance]]
+- [[Workflows]]
+- [[Archived Bitacora Summaries]]
+
+## Current Product Reality
+
+The current runnable path is:
+
+```bash
+bash run_app.sh
 ```
 
----
-*Built with ❤️ by Edward / scherenhaenden*
+That command:
+
+1. prepares the local Python environment
+2. runs the bundled example workflow
+3. prints the final workflow state as JSON
+4. exits
+
+That means the current product is a **CLI-driven proof of concept**, not an
+interactive browser or desktop application.
+
+## Project Direction
+
+The active next slices are:
+
+- service API and persistence
+- minimal web UI
+
+The current planned web direction is Angular-based. React is intentionally not
+the target for the future web surface.

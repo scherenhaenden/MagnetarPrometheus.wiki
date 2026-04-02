@@ -1,44 +1,62 @@
-# 🏛️ System Architecture
+# Architecture
 
-MagnetarPrometheus is architected for **Extreme Decoupling** and **Deterministic Execution**.
+## High-Level Shape
 
-## 🧩 Component Breakdown
-
-### 1. The Core Engine (`backend/core/`)
-The "Heart" of the system. It handles the state machine, topological sorting of steps, and the main execution loop. It is strictly non-blocking and relies on the **Executor Router** for heavy lifting.
-
-### 2. The Context Manager (`backend/core/context_manager.py`)
-Manages the **RunContext**—the immutable (snapshot-based) record of truth. It ensures that every step receives exactly the data it needs and that outputs are merged safely without corruption (Issue #24).
-
-### 3. The Executor Layer (`backend/executors/`)
-The abstraction that makes Prometheus language-neutral. 
-- **PythonExecutor**: Runs local Python classes/functions.
-- **HTTPExecutor**: (Planned) Calls remote services.
-- **ProcessExecutor**: (Planned) Runs isolated binary programs.
-
-## 🔄 Data Flow Model
-```mermaid
-sequenceDiagram
-  participant U as User/CLI
-  participant L as WorkflowLoader
-  participant E as Engine
-  participant C as ContextManager
-  participant R as ExecutorRouter
-
-  U->>L: Load email_triage.yaml
-  L->>E: Start Run
-  loop Step Resolution
-    E->>C: Get current context
-    E->>R: Route Step (e.g., ai.classify)
-    R->>E: Return StepResult
-    E->>C: Apply changes & log history
-  end
-  E->>U: Final RunContext JSON
+```text
+UI / App Surface   <->   SDK / Shared Contracts   <->   Backend Runtime
 ```
 
-## 🛠️ Key Technical Decisions
-- **No Global State**: Everything is passed through the context.
-- **Mini-DSL for Conditions**: (In Design) A safe subset of expressions to avoid `eval()` (Issue #35).
-- **Module Isolation**: Modules (`backend/modules/`) are portable folders with their own manifests.
+Current reality:
 
-Ref: [[Workflows]], [[Roadmap]]
+- backend runtime: implemented
+- shared schemas/contracts: implemented
+- application surface: planned, not implemented yet
+
+## What Exists Today
+
+- workflow loader
+- execution engine
+- evaluator
+- executor routing
+- context accumulation
+- example workflow/module set
+- CLI entrypoint
+- bootstrap and dependency-readiness flow
+
+## What Is Planned Next
+
+- long-running backend service
+- HTTP API
+- persistent run storage
+- minimal web UI
+
+## What Is Future / Not Yet Started
+
+- desktop shell
+- drag-and-drop visual workflow editor
+
+## Important Architectural Decisions
+
+- Python is the first runtime implementation language.
+- Shared contracts stay separate from backend internals.
+- The future UI is treated as a first-class subsystem, not an afterthought.
+- The repository keeps a strict separation between:
+  - backend runtime
+  - shared SDK/schema boundary
+  - future user-facing application layers
+- Canonical version stamps use the format `yyyy.MM.dd HH:mm:ss.SSS`.
+
+## Current Execution Flow
+
+```text
+run_app.sh
+  -> scripts/bootstrap_python.sh
+  -> scripts/run_backend.sh
+  -> python -m magnetar_prometheus.cli
+  -> WorkflowLoader
+  -> Engine
+  -> PythonExecutor / registered handlers
+  -> JSON output to terminal
+```
+
+That is a proof-of-concept runtime path, not an always-on service.
